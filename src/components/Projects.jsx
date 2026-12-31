@@ -40,12 +40,6 @@ const PROJECTS = [
     description: "Boilerplate for WebdriverIO using TypeScript."
   },
   {
-    name: "demo-webdriverio-mochajs",
-    framework: "WebdriverIO",
-    tag: "JavaScript",
-    description: "Boilerplate for WebdriverIO with MochaJS."
-  },
-  {
     name: "demo-webdriverio-cucumberjs",
     framework: "WebdriverIO",
     tag: "JavaScript",
