@@ -5,14 +5,15 @@ import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-const isProd = process.env.NODE_ENV === 'production';
+// GitHub Pages serves /timeline from timeline.html, so each App.jsx route needs its own file to avoid a 404.
+const pages = ['index', 'timeline', 'projects', 'contact'];
 
 export default defineConfig({
   entry: {
     main: './src/main.jsx',
   },
   output: {
-    publicPath: isProd ? '/spnraju.github.io/' : '/',
+    publicPath: '/',
     filename: '[name].[contenthash].js',
   },
   resolve: {
@@ -49,9 +50,10 @@ export default defineConfig({
     ],
   },
   plugins: [
-    new rspack.HtmlRspackPlugin({
+    ...pages.map((page) => new rspack.HtmlRspackPlugin({
       template: './index.html',
-    }),
+      filename: `${page}.html`,
+    })),
   ],
   experiments: {
     lazyBarrel: false,

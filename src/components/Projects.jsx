@@ -1,98 +1,114 @@
 // src/components/Projects.jsx
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
-const LOCAL_MOCK_REPOS = [
+// Static rather than fetched, so the page never depends on GitHub API rate limits.
+const PROJECTS = [
   {
-    id: 101,
     name: "vscode-webdriverio-snippets",
-    language: "JavaScript",
-    stargazers_count: 2,
-    html_url: "https://github.com",
-    description: "Comprehensive code snippets extension for the WebDriverIO testing framework."
+    framework: "WebdriverIO",
+    tag: "VS Code extension",
+    description: "WebdriverIO code snippets for Visual Studio Code."
   },
   {
-    id: 102,
     name: "vscode-nightwatchjs-snippets",
-    language: "JavaScript",
-    stargazers_count: 1,
-    html_url: "https://github.com",
-    description: "Ultimate boilerplate snippets extension for the NightwatchJS test engine."
+    framework: "NightwatchJS",
+    tag: "VS Code extension",
+    description: "NightwatchJS code snippets for Visual Studio Code."
   },
   {
-    id: 103,
-    name: "spnraju.github.io",
-    language: "TypeScript",
-    stargazers_count: 2,
-    html_url: "https://github.com",
-    description: "Personal senior engineer portfolio rebuilt with React 19 and Rspack."
+    name: "demo-playwright-typescript",
+    framework: "Playwright",
+    tag: "TypeScript",
+    description: "Boilerplate for Playwright using TypeScript."
+  },
+  {
+    name: "demo-playwright-tests",
+    framework: "Playwright",
+    tag: "JavaScript",
+    description: "Boilerplate for Playwright using JavaScript."
+  },
+  {
+    name: "demo-playwright-cucumberjs",
+    framework: "Playwright",
+    tag: "JavaScript",
+    description: "Boilerplate for Playwright with CucumberJS."
+  },
+  {
+    name: "demo-webdriverio-typescript",
+    framework: "WebdriverIO",
+    tag: "TypeScript",
+    description: "Boilerplate for WebdriverIO using TypeScript."
+  },
+  {
+    name: "demo-webdriverio-cucumberjs",
+    framework: "WebdriverIO",
+    tag: "JavaScript",
+    description: "Boilerplate for WebdriverIO with CucumberJS."
+  },
+  {
+    name: "demo-nightwatchjs-tests",
+    framework: "NightwatchJS",
+    tag: "JavaScript",
+    description: "Boilerplate for NightwatchJS."
+  },
+  {
+    name: "demo-cypress-tests",
+    framework: "Cypress",
+    tag: "JavaScript",
+    description: "Boilerplate for Cypress."
   }
 ];
 
+const FRAMEWORKS = ['All', ...new Set(PROJECTS.map((project) => project.framework))];
+
 export default function Projects() {
-  const [repos, setRepos] = useState([]);
-  const [loading, setLoading] = useState(true);
   const [activeFilter, setActiveFilter] = useState('All');
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setRepos(LOCAL_MOCK_REPOS);
-      setLoading(false);
-    }, 300);
-    return () => clearTimeout(timer);
-  }, []);
-
-  const filteredRepos = activeFilter === 'All'
-    ? repos
-    : repos.filter(repo => repo.language === activeFilter);
-
-  const languages = ['All', ...new Set(repos.map(repo => repo.language).filter(Boolean))];
-
-  if (loading) return <p style={{ color: 'var(--accent-blue)' }}>Simulating database stream connection...</p>;
+  const visibleProjects = activeFilter === 'All'
+    ? PROJECTS
+    : PROJECTS.filter((project) => project.framework === activeFilter);
 
   return (
     <section className="projects-section" style={{ marginTop: '3rem' }}>
-      <h2>My Projects & Frameworks ({filteredRepos.length})</h2>
+      <h2>My Projects & Frameworks ({visibleProjects.length})</h2>
       
       {/* Filter Buttons */}
       <div className="filter-buttons" style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1.5rem' }}>
-        {languages.map((lang) => (
+        {FRAMEWORKS.map((framework) => (
           <button 
-            key={lang}
-            onClick={() => setActiveFilter(lang)}
+            key={framework}
+            onClick={() => setActiveFilter(framework)}
             style={{
               padding: '0.5rem 1rem',
-              background: activeFilter === lang ? 'var(--accent-blue)' : 'var(--bg-card)',
-              color: activeFilter === lang ? 'var(--bg-main)' : 'var(--text-main)',
+              background: activeFilter === framework ? 'var(--accent-blue)' : 'var(--bg-card)',
+              color: activeFilter === framework ? 'var(--bg-main)' : 'var(--text-main)',
               border: '1px solid var(--border-color)',
               borderRadius: '4px',
               cursor: 'pointer',
               fontWeight: 'bold'
             }}
           >
-            {lang}
+            {framework}
           </button>
         ))}
       </div>
 
       {/* Grid Block */}
       <div className="skills-grid">
-        {filteredRepos.map((repo) => (
-          <div key={repo.id} className="skill-card">
+        {visibleProjects.map((project) => (
+          <div key={project.name} className="skill-card">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span style={{ fontSize: '0.75rem', background: 'var(--border-color)', color: 'var(--text-main)', padding: '0.2rem 0.5rem', borderRadius: '4px', fontWeight: 'bold' }}>
-                {repo.language}
-              </span>
-              <span style={{ fontSize: '0.85rem', color: '#eab308' }}>
-                ⭐ {repo.stargazers_count}
+                {project.tag}
               </span>
             </div>
             <h3 style={{ marginTop: '0.8rem' }}>
-              <a href={repo.html_url} target="_blank" rel="noreferrer" style={{ color: 'var(--accent-blue)', textDecoration: 'none' }}>
-                {repo.name}
+              <a href={`https://github.com/spnraju/${project.name}`} target="_blank" rel="noreferrer" style={{ color: 'var(--accent-blue)', textDecoration: 'none' }}>
+                {project.name}
               </a>
             </h3>
             <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', margin: '0.5rem 0 0 0' }}>
-              {repo.description}
+              {project.description}
             </p>
           </div>
         ))}

@@ -10,10 +10,10 @@ export default function Contact() {
         <div>
           <h2>Get in Touch</h2>
           <p style={{ color: 'var(--text-muted)', margin: '1rem 0 2rem 0' }}>
-            I am always open to discussing advanced automation architectures, open-source tool contributions, or senior engineering roles in Germany and remote teams.
+            I am always open to discussing advanced automation architectures and open-source tool contributions.
           </p>
           <a 
-            href="mailto:your-email@example.com"
+            href="mailto:contact@spnraju.dev"
             title="Send an Email"
             style={{
               display: 'inline-flex', 
