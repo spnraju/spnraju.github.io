@@ -1,6 +1,6 @@
 // src/components/Contact.jsx
 import React from 'react';
-import { FaGithub, FaLinkedin } from 'react-icons/fa'; 
+import { FaEnvelope, FaGithub, FaLinkedin } from 'react-icons/fa'; 
 
 export default function Contact() {
   return (
@@ -9,9 +9,26 @@ export default function Contact() {
         
         <div>
           <h2>Get in Touch</h2>
-          <p style={{ color: 'var(--text-muted)', margin: '1rem 0 0 0' }}>
-            I am always open to discussing advanced automation architectures and open-source tool contributions. LinkedIn is the best way to reach me.
+          <p style={{ color: 'var(--text-muted)', margin: '1rem 0 2rem 0' }}>
+            I am always open to discussing advanced automation architectures and open-source tool contributions.
           </p>
+          <a 
+            href="mailto:contact@spnraju.dev"
+            title="Send an Email"
+            style={{
+              display: 'inline-flex', 
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '0.75rem 1.5rem',
+              background: 'var(--accent-blue)',
+              color: 'var(--bg-main)',
+              textDecoration: 'none',
+              fontWeight: 'bold',
+              borderRadius: '6px'
+            }}
+          >
+            <FaEnvelope size={18} />
+          </a>
         </div>
 
         <div>
