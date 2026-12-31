@@ -58,12 +58,6 @@ const PROJECTS = [
     description: "Boilerplate for NightwatchJS."
   },
   {
-    name: "demo-nightwatchjs-selenium",
-    framework: "NightwatchJS",
-    tag: "JavaScript",
-    description: "Boilerplate for NightwatchJS with Selenium Server."
-  },
-  {
     name: "demo-cypress-tests",
     framework: "Cypress",
     tag: "JavaScript",
