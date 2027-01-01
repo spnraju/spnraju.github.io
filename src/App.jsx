@@ -5,6 +5,7 @@ import { PAGES } from './pages.js';
 import Navbar from './components/Navbar.jsx';
 import ProfilePhoto from './components/ProfilePhoto.jsx';
 import Expertise from './components/Expertise.jsx';
+import QualityGate from './components/QualityGate.jsx';
 import Timeline from './components/Timeline.jsx';
 import Projects from './components/Projects.jsx';
 import Contact from './components/Contact.jsx';
@@ -65,6 +66,7 @@ function HomePage() {
   return (
     <>
       <Expertise />
+      <QualityGate />
     </>
   );
 }
