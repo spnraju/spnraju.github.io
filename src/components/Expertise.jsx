@@ -1,4 +1,6 @@
 // src/components/Expertise.jsx
+import Keywords from './Keywords.jsx';
+
 export default function Expertise() {
   const experiences = [
     {
@@ -22,7 +24,7 @@ export default function Expertise() {
         {experiences.map((item, index) => (
           <div key={index} className="skill-card">
             <h3>{item.title}</h3>
-            <p>{item.text}</p>
+            <p><Keywords>{item.text}</Keywords></p>
           </div>
         ))}
       </div>

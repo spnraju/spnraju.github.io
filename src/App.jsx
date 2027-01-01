@@ -2,6 +2,8 @@ import { useEffect } from 'react';
 import { Routes, Route, Outlet, useLocation } from 'react-router';
 import { FaEnvelope, FaGithub, FaLinkedin } from 'react-icons/fa';
 import { PAGES } from './pages.js';
+import { playKeywordsInView } from './motion.js';
+import Keywords from './components/Keywords.jsx';
 import Navbar from './components/Navbar.jsx';
 import ProfilePhoto from './components/ProfilePhoto.jsx';
 import Expertise from './components/Expertise.jsx';
@@ -17,6 +19,8 @@ function BaseLayout() {
     const page = PAGES.find(({ path }) => path === pathname);
     if (page) document.title = page.title;
   }, [pathname]);
+
+  useEffect(playKeywordsInView, [pathname]);
 
   return (
     <div style={{ background: 'var(--bg-main)', minHeight: '100vh', transition: 'background-color 0.3s' }}>
@@ -37,10 +41,10 @@ function BaseLayout() {
           <div style={{ flex: '2', minWidth: '300px' }}>
             <h1 style={{ margin: '0 0 0.5rem 0', color: 'var(--text-main)' }}>Padmanabha Raju Sagi</h1>
             <p style={{ fontSize: '1.25rem', color: 'var(--accent-blue)', fontWeight: '600', margin: '0 0 1rem 0' }}>
-              Quality Gates for the Age of AI
+              <Keywords>Quality Gates for the Age of AI</Keywords>
             </p>
             <p style={{ color: 'var(--text-muted)', lineHeight: '1.6', maxWidth: '650px', margin: 0 }}>
-              AI makes code cheap to write, so knowing what is safe to ship matters more than ever. I help teams answer that with reliable tests, CI/CD checks and well-run releases, without slowing developers down. I'm an SDET at Superhuman, working with the native Android and iOS teams, and previously led test automation initiatives at Miro. I also made a <a href="https://marketplace.visualstudio.com/items?itemName=Raju.vscode-webdriverio-snippets" target="_blank" rel="noreferrer" style={{ color: 'var(--accent-blue)' }}>WebdriverIO extension for VS Code</a> with 19,000+ installs.
+              <Keywords>AI makes code cheap to write, so knowing what is safe to ship matters more than ever. I help teams answer that with reliable tests, CI/CD checks and well-run releases, without slowing developers down. I'm an SDET at Superhuman, working with the native Android and iOS teams, and previously led test automation initiatives at Miro.</Keywords> I also made a <a href="https://marketplace.visualstudio.com/items?itemName=Raju.vscode-webdriverio-snippets" target="_blank" rel="noreferrer" style={{ color: 'var(--accent-blue)' }}>WebdriverIO extension for VS Code</a> with 19,000+ installs.
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="https://github.com/spnraju" target="_blank" rel="noreferrer"><FaGithub aria-hidden="true" /> GitHub</a>
