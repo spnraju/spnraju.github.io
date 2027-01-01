@@ -1,118 +1,62 @@
-// src/components/Projects.jsx
-import { useState } from 'react';
-
-// Static rather than fetched, so the page never depends on GitHub API rate limits.
 const PROJECTS = [
   {
-    name: "vscode-webdriverio-snippets",
-    framework: "WebdriverIO",
-    tag: "VS Code extension",
-    description: "WebdriverIO code snippets for Visual Studio Code."
+    name: 'WebdriverIO snippets for VS Code',
+    tag: 'VS Code extension',
+    highlight: '19,000+ installs',
+    description: 'Type "wd" to get WebdriverIO commands and assertions without leaving the editor.',
+    links: [
+      { label: 'Marketplace', url: 'https://marketplace.visualstudio.com/items?itemName=Raju.vscode-webdriverio-snippets' },
+      { label: 'Source', url: 'https://github.com/spnraju/vscode-webdriverio-snippets' }
+    ]
   },
   {
-    name: "vscode-nightwatchjs-snippets",
-    framework: "NightwatchJS",
-    tag: "VS Code extension",
-    description: "NightwatchJS code snippets for Visual Studio Code."
+    name: 'Playwright starter',
+    tag: 'TypeScript',
+    description: 'Page objects, traces on retry, and CI runs in Chromium, Firefox and WebKit.',
+    links: [{ label: 'Source', url: 'https://github.com/spnraju/demo-playwright-typescript' }]
   },
   {
-    name: "demo-playwright-typescript",
-    framework: "Playwright",
-    tag: "TypeScript",
-    description: "Boilerplate for Playwright using TypeScript."
-  },
-  {
-    name: "demo-playwright-tests",
-    framework: "Playwright",
-    tag: "JavaScript",
-    description: "Boilerplate for Playwright using JavaScript."
-  },
-  {
-    name: "demo-playwright-cucumberjs",
-    framework: "Playwright",
-    tag: "JavaScript",
-    description: "Boilerplate for Playwright with CucumberJS."
-  },
-  {
-    name: "demo-webdriverio-typescript",
-    framework: "WebdriverIO",
-    tag: "TypeScript",
-    description: "Boilerplate for WebdriverIO using TypeScript."
-  },
-  {
-    name: "demo-webdriverio-cucumberjs",
-    framework: "WebdriverIO",
-    tag: "JavaScript",
-    description: "Boilerplate for WebdriverIO with CucumberJS."
-  },
-  {
-    name: "demo-nightwatchjs-tests",
-    framework: "NightwatchJS",
-    tag: "JavaScript",
-    description: "Boilerplate for NightwatchJS."
-  },
-  {
-    name: "demo-cypress-tests",
-    framework: "Cypress",
-    tag: "JavaScript",
-    description: "Boilerplate for Cypress."
+    name: 'WebdriverIO starter',
+    tag: 'TypeScript',
+    description: 'Page objects, with CI runs in Chrome and Firefox.',
+    links: [{ label: 'Source', url: 'https://github.com/spnraju/demo-webdriverio-typescript' }]
   }
 ];
 
-const FRAMEWORKS = ['All', ...new Set(PROJECTS.map((project) => project.framework))];
-
 export default function Projects() {
-  const [activeFilter, setActiveFilter] = useState('All');
-
-  const visibleProjects = activeFilter === 'All'
-    ? PROJECTS
-    : PROJECTS.filter((project) => project.framework === activeFilter);
-
   return (
     <section className="projects-section" style={{ marginTop: '3rem' }}>
-      <h2>My Projects & Frameworks ({visibleProjects.length})</h2>
-      
-      {/* Filter Buttons */}
-      <div className="filter-buttons" style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1.5rem' }}>
-        {FRAMEWORKS.map((framework) => (
-          <button 
-            key={framework}
-            onClick={() => setActiveFilter(framework)}
-            style={{
-              padding: '0.5rem 1rem',
-              background: activeFilter === framework ? 'var(--accent-blue)' : 'var(--bg-card)',
-              color: activeFilter === framework ? 'var(--bg-main)' : 'var(--text-main)',
-              border: '1px solid var(--border-color)',
-              borderRadius: '4px',
-              cursor: 'pointer',
-              fontWeight: 'bold'
-            }}
-          >
-            {framework}
-          </button>
-        ))}
-      </div>
+      <h2>Projects</h2>
 
-      {/* Grid Block */}
       <div className="skills-grid">
-        {visibleProjects.map((project) => (
+        {PROJECTS.map((project) => (
           <div key={project.name} className="skill-card">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '0.75rem', background: 'var(--border-color)', color: 'var(--text-main)', padding: '0.2rem 0.5rem', borderRadius: '4px', fontWeight: 'bold' }}>
-                {project.tag}
-              </span>
-            </div>
-            <h3 style={{ marginTop: '0.8rem' }}>
-              <a href={`https://github.com/spnraju/${project.name}`} target="_blank" rel="noreferrer" style={{ color: 'var(--accent-blue)', textDecoration: 'none' }}>
-                {project.name}
-              </a>
-            </h3>
-            <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', margin: '0.5rem 0 0 0' }}>
+            <span style={{ fontSize: '0.75rem', background: 'var(--border-color)', color: 'var(--text-main)', padding: '0.2rem 0.5rem', borderRadius: '4px', fontWeight: 'bold' }}>
+              {project.tag}
+            </span>
+            <h3 style={{ margin: '0.8rem 0 0 0' }}>{project.name}</h3>
+            {project.highlight && (
+              <p style={{ color: 'var(--accent-blue)', fontWeight: 'bold', margin: '0.5rem 0 0 0' }}>{project.highlight}</p>
+            )}
+            <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', margin: '0.5rem 0 1rem 0' }}>
               {project.description}
             </p>
+            <div style={{ display: 'flex', gap: '1rem' }}>
+              {project.links.map((link) => (
+                <a key={link.url} href={link.url} target="_blank" rel="noreferrer" aria-label={`${link.label}: ${project.name}`} style={{ color: 'var(--accent-blue)', fontWeight: '600' }}>
+                  {link.label}
+                </a>
+              ))}
+            </div>
           </div>
         ))}
       </div>
+
+      <p style={{ marginTop: '2rem' }}>
+        <a href="https://github.com/spnraju?tab=repositories" target="_blank" rel="noreferrer" style={{ color: 'var(--accent-blue)' }}>
+          More projects on GitHub
+        </a>
+      </p>
     </section>
   );
 }

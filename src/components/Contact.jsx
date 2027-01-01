@@ -14,11 +14,10 @@ export default function Contact() {
           </p>
           <a 
             href="mailto:contact@spnraju.dev"
-            title="Send an Email"
             style={{
               display: 'inline-flex', 
               alignItems: 'center',
-              justifyContent: 'center',
+              gap: '0.5rem',
               padding: '0.75rem 1.5rem',
               background: 'var(--accent-blue)',
               color: 'var(--bg-main)',
@@ -27,7 +26,7 @@ export default function Contact() {
               borderRadius: '6px'
             }}
           >
-            <FaEnvelope size={18} />
+            <FaEnvelope size={18} aria-hidden="true" /> contact@spnraju.dev
           </a>
         </div>
 
@@ -38,34 +37,32 @@ export default function Contact() {
               href="https://github.com/spnraju" 
               target="_blank" 
               rel="noreferrer"
-              title="Connect on GitHub"
               style={{
                 flex: 1,
-                display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1.25rem',
+                display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', padding: '1.25rem',
                 background: 'var(--bg-card)', color: 'var(--text-main)', textDecoration: 'none',
                 borderRadius: '6px', border: '1px solid var(--border-color)', transition: 'border-color 0.2s'
               }}
               onMouseEnter={(e) => e.currentTarget.style.borderColor = 'var(--accent-blue)'}
               onMouseLeave={(e) => e.currentTarget.style.borderColor = 'var(--border-color)'}
             >
-              <FaGithub size={24} color="var(--accent-blue)" />
+              <FaGithub size={24} color="var(--accent-blue)" aria-hidden="true" /> GitHub
             </a>
             
             <a 
               href="https://www.linkedin.com/in/spnraju/" 
               target="_blank" 
               rel="noreferrer"
-              title="Connect on LinkedIn"
               style={{
                 flex: 1,
-                display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1.25rem',
+                display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', padding: '1.25rem',
                 background: 'var(--bg-card)', color: 'var(--text-main)', textDecoration: 'none',
                 borderRadius: '6px', border: '1px solid var(--border-color)', transition: 'border-color 0.2s'
               }}
               onMouseEnter={(e) => e.currentTarget.style.borderColor = 'var(--accent-blue)'}
               onMouseLeave={(e) => e.currentTarget.style.borderColor = 'var(--border-color)'}
             >
-              <FaLinkedin size={24} color="var(--accent-blue)" />
+              <FaLinkedin size={24} color="var(--accent-blue)" aria-hidden="true" /> LinkedIn
             </a>
           </div>
         </div>

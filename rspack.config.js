@@ -2,11 +2,9 @@ import { defineConfig } from '@rspack/cli';
 import rspack from '@rspack/core';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { PAGES, SITE_URL } from './src/pages.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-
-// GitHub Pages serves /timeline from timeline.html, so each App.jsx route needs its own file to avoid a 404.
-const pages = ['index', 'timeline', 'projects', 'contact'];
 
 export default defineConfig({
   entry: {
@@ -50,9 +48,14 @@ export default defineConfig({
     ],
   },
   plugins: [
-    ...pages.map((page) => new rspack.HtmlRspackPlugin({
+    ...PAGES.map((page) => new rspack.HtmlRspackPlugin({
       template: './index.html',
-      filename: `${page}.html`,
+      filename: page.file,
+      templateParameters: {
+        title: page.title,
+        description: page.description,
+        url: `${SITE_URL}${page.path}`,
+      },
     })),
   ],
   experiments: {
