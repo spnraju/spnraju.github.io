@@ -10,8 +10,8 @@ export default function Expertise() {
       text: "I design and evolve test automation platforms with a strong emphasis on scalability, code quality, and reuse. I turn fragmented test efforts into cohesive, standards‑driven frameworks that are easy to use, extend and maintain."
     },
     {
-      title: "CI/CD",
-      text: "I integrate automated quality checks deeply into Azure DevOps and Jenkins, building CI/CD workflows that run fast, stable test suites on every change. I collaborate closely with engineering and DevOps to enforce quality gates, reduce flaky tests, and keep pipelines both reliable and developer‑friendly."
+      title: "RELEASES & CI/CD",
+      text: "I manage releases and automate the steps around them. I integrate automated quality checks deeply into Azure DevOps and Jenkins, building CI/CD workflows that run fast, stable test suites on every change. I collaborate closely with engineering and DevOps to enforce quality gates, reduce flaky tests, and keep pipelines both reliable and developer‑friendly."
     }
   ];
 

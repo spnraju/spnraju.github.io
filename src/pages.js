@@ -5,8 +5,8 @@ export const PAGES = [
   {
     path: '/',
     file: 'index.html',
-    title: 'Padmanabha Raju Sagi | SDET in Berlin',
-    description: 'SDET at Superhuman, working on native Android and iOS apps. Previously at Miro. Author of a WebdriverIO extension for VS Code with 19,000+ installs.'
+    title: 'Padmanabha Raju Sagi | Test Automation and Release Management',
+    description: 'Test automation, release management and CI/CD for mobile and web. SDET at Superhuman, previously at Miro. Author of a WebdriverIO extension for VS Code with 19,000+ installs.'
   },
   {
     path: '/timeline',

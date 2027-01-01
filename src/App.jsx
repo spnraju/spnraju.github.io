@@ -36,10 +36,10 @@ function BaseLayout() {
           <div style={{ flex: '2', minWidth: '300px' }}>
             <h1 style={{ margin: '0 0 0.5rem 0', color: 'var(--text-main)' }}>Padmanabha Raju Sagi</h1>
             <p style={{ fontSize: '1.25rem', color: 'var(--accent-blue)', fontWeight: '600', margin: '0 0 1rem 0' }}>
-              Software Development Engineer in Test at Superhuman
+              Test Automation, Release Management and CI/CD
             </p>
             <p style={{ color: 'var(--text-muted)', lineHeight: '1.6', maxWidth: '650px', margin: 0 }}>
-              I build mobile and web test suites that teams can trust. I work with the native Android and iOS teams, and previously led test automation initiatives at Miro. I also made a <a href="https://marketplace.visualstudio.com/items?itemName=Raju.vscode-webdriverio-snippets" target="_blank" rel="noreferrer" style={{ color: 'var(--accent-blue)' }}>WebdriverIO extension for VS Code</a> with 19,000+ installs.
+              I help teams ship mobile and web apps with confidence, through reliable tests, well-run releases and automation. I'm an SDET at Superhuman, working with the native Android and iOS teams, and previously led test automation initiatives at Miro. I also made a <a href="https://marketplace.visualstudio.com/items?itemName=Raju.vscode-webdriverio-snippets" target="_blank" rel="noreferrer" style={{ color: 'var(--accent-blue)' }}>WebdriverIO extension for VS Code</a> with 19,000+ installs.
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="https://github.com/spnraju" target="_blank" rel="noreferrer"><FaGithub aria-hidden="true" /> GitHub</a>
