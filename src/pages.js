@@ -5,8 +5,8 @@ export const PAGES = [
   {
     path: '/',
     file: 'index.html',
-    title: 'Padmanabha Raju Sagi | Test Automation and Release Management',
-    description: 'Test automation, release management and developer experience for mobile and web. SDET at Superhuman, previously at Miro. Author of a WebdriverIO extension for VS Code with 19,000+ installs.'
+    title: 'Padmanabha Raju Sagi | Quality Gates for the Age of AI',
+    description: 'Quality gates for the age of AI: reliable tests, CI/CD and release management for mobile and web. SDET at Superhuman, previously at Miro. Author of a WebdriverIO extension for VS Code with 19,000+ installs.'
   },
   {
     path: '/timeline',
