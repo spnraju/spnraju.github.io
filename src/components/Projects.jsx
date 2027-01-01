@@ -1,3 +1,5 @@
+import Keywords from './Keywords.jsx';
+
 const PROJECTS = [
   {
     name: 'WebdriverIO snippets for VS Code',
@@ -39,7 +41,7 @@ export default function Projects() {
               <p style={{ color: 'var(--accent-blue)', fontWeight: 'bold', margin: '0.5rem 0 0 0' }}>{project.highlight}</p>
             )}
             <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', margin: '0.5rem 0 1rem 0' }}>
-              {project.description}
+              <Keywords>{project.description}</Keywords>
             </p>
             <div style={{ display: 'flex', gap: '1rem' }}>
               {project.links.map((link) => (

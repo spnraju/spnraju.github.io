@@ -1,5 +1,6 @@
 // src/components/Timeline.jsx
 import React from 'react';
+import Keywords from './Keywords.jsx';
 
 export default function Timeline() {
   const jobHistory = [
@@ -85,7 +86,7 @@ export default function Timeline() {
             <span style={{ fontSize: '0.85rem', color: 'var(--accent-blue)', fontWeight: 'bold' }}>{job.period}</span>
             <h3 style={{ margin: '0.2rem 0 0 0', fontSize: '1.25rem', color: 'var(--text-main)' }}>{job.role}</h3>
             <h4 style={{ margin: '0.1rem 0 0.5rem 0', color: 'var(--text-muted)', fontWeight: '500' }}>{job.company} — <em style={{ fontSize: '0.9rem' }}>{job.location}</em></h4>
-            <p style={{ margin: 0, fontSize: '0.95rem', color: 'var(--text-muted)', lineHeight: '1.6' }}>{job.details}</p>
+            <p style={{ margin: 0, fontSize: '0.95rem', color: 'var(--text-muted)', lineHeight: '1.6' }}><Keywords>{job.details}</Keywords></p>
           </div>
         ))}
       </div>

@@ -85,6 +85,17 @@ h2 {
     gap: 0.75rem !important;
   }
 
+  .nav-links {
+    position: relative;
+  }
+
+  .nav-links .nav-controls {
+    position: absolute;
+    top: 0.9rem;
+    right: 0;
+    width: auto;
+  }
+
   .responsive-hero {
     flex-direction: column-reverse !important;
     align-items: center;
@@ -137,7 +148,12 @@ button:focus-visible {
   color: var(--bg-main);
 }
 
-.theme-toggle {
+.nav-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.icon-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -147,12 +163,16 @@ button:focus-visible {
   border: none;
   border-radius: 50%;
   background: none;
-  color: #f59e0b;
+  color: var(--text-muted);
   cursor: pointer;
 }
 
-.theme-toggle:hover {
+.icon-button:hover {
   background: var(--bg-card);
+}
+
+.theme-toggle {
+  color: #f59e0b;
 }
 
 .theme-light .theme-toggle {
@@ -168,4 +188,259 @@ button:focus-visible {
   .hero-actions {
     justify-content: center;
   }
+}
+
+[data-motion="on"] .icon-play,
+:root:not([data-motion="on"]) .icon-pause {
+  display: none;
+}
+
+/* Keyword text is never faded, so it stays readable and passes contrast checks mid-animation. */
+@property --kw-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+:root {
+  --kw-pass: #22c55e;
+}
+
+.theme-light {
+  --kw-pass: #15803d;
+}
+
+.kw {
+  display: inline-block;
+  position: relative;
+  white-space: nowrap;
+}
+
+[data-motion="on"] .kw-play::before,
+[data-motion="on"] .kw-play::after {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  box-sizing: border-box;
+  opacity: 0;
+  pointer-events: none;
+  animation: 1.6s ease-in-out var(--kw-delay, 0ms);
+}
+
+[data-motion="on"] .kw-play::after {
+  content: '';
+  background: var(--accent-blue);
+}
+
+[data-motion="on"] .kw-pass::after,
+[data-motion="on"] .kw-flaky::after {
+  background: var(--kw-pass);
+  transform-origin: left;
+  animation-name: kw-sweep;
+}
+
+[data-motion="on"] .kw-flaky.kw-play {
+  animation: kw-flaky 1.2s linear var(--kw-delay, 0ms);
+}
+
+[data-motion="on"] .kw-flaky::after {
+  animation-delay: calc(var(--kw-delay, 0ms) + 1.2s);
+}
+
+[data-motion="on"] .kw-gate::after {
+  height: 100%;
+  background: none;
+  border-inline: 3px solid var(--accent-blue);
+  animation-name: kw-gate;
+}
+
+[data-motion="on"] .kw-e2e::after,
+[data-motion="on"] .kw-api::after {
+  height: 6px;
+  bottom: -2px;
+  background: radial-gradient(circle, var(--accent-blue) 3px, transparent 3.5px) 0 0 / 6px 6px no-repeat;
+  animation-name: kw-travel;
+}
+
+[data-motion="on"] .kw-api::after {
+  animation-name: kw-request;
+}
+
+[data-motion="on"] .kw-integration::before,
+[data-motion="on"] .kw-link::before {
+  content: '';
+  background: var(--accent-blue);
+}
+
+[data-motion="on"] .kw-integration::before,
+[data-motion="on"] .kw-integration::after,
+[data-motion="on"] .kw-link::before,
+[data-motion="on"] .kw-link::after {
+  width: 50%;
+}
+
+[data-motion="on"] .kw-integration::after,
+[data-motion="on"] .kw-link::after {
+  left: 50%;
+}
+
+[data-motion="on"] .kw-integration::before {
+  --kw-from: -12px;
+  animation-name: kw-join;
+}
+
+[data-motion="on"] .kw-integration::after {
+  --kw-from: 12px;
+  animation-name: kw-join;
+}
+
+[data-motion="on"] .kw-link::before {
+  --kw-tilt: 12deg;
+  transform-origin: left;
+  animation-name: kw-break;
+}
+
+[data-motion="on"] .kw-link::after {
+  --kw-tilt: -12deg;
+  transform-origin: right;
+  animation-name: kw-break;
+}
+
+[data-motion="on"] .kw-pipeline::after {
+  background: linear-gradient(90deg, var(--kw-pass) 85%, transparent 0) 0 0 / 33.34% 100%;
+  animation-name: kw-stages;
+}
+
+[data-motion="on"] .kw-feedback::after {
+  inset: -2px -6px;
+  width: auto;
+  height: auto;
+  border: 2px solid var(--accent-blue);
+  border-radius: 999px;
+  background: none;
+  mask: conic-gradient(#000 var(--kw-angle), transparent 0);
+  animation-name: kw-loop;
+}
+
+[data-motion="on"] .kw-resize.kw-play {
+  animation: kw-resize 1.4s ease-in-out var(--kw-delay, 0ms);
+}
+
+[data-motion="on"] .kw-scan::after {
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--accent-blue), transparent) 0 0 / 40% 100% no-repeat;
+  animation-name: kw-scan;
+}
+
+[data-motion="on"] .kw-theme.kw-play {
+  animation: kw-theme 1.6s step-end var(--kw-delay, 0ms);
+}
+
+[data-motion="on"] .kw-focus::after {
+  inset: -2px -4px;
+  width: auto;
+  height: auto;
+  border: 2px solid var(--accent-blue);
+  border-radius: 4px;
+  background: none;
+  animation-name: kw-focus;
+}
+
+[data-motion="on"] .kw-release.kw-play {
+  animation: kw-release 1.2s ease-in-out var(--kw-delay, 0ms);
+}
+
+[data-motion="on"] .kw-resize::after,
+[data-motion="on"] .kw-theme::after,
+[data-motion="on"] .kw-release::after {
+  content: none;
+}
+
+@keyframes kw-sweep {
+  0% { opacity: 1; transform: scaleX(0); }
+  50%, 75% { opacity: 1; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(1); }
+}
+
+@keyframes kw-flaky {
+  0%, 100% { transform: none; }
+  10% { transform: translate(-2px, 1px) rotate(-1deg); }
+  20% { transform: translate(2px, -1px) rotate(1deg); }
+  30%, 45% { transform: none; }
+  55% { transform: translate(2px, 1px) rotate(1.5deg); }
+  65% { transform: translate(-2px, -1px) rotate(-1deg); }
+  75% { transform: translate(1px, 1px); }
+}
+
+@keyframes kw-gate {
+  0% { opacity: 1; transform: scaleX(0); }
+  50%, 75% { opacity: 1; transform: scaleX(1.04); }
+  100% { opacity: 0; transform: scaleX(1.04); }
+}
+
+@keyframes kw-travel {
+  0% { opacity: 1; background-position: 0 0; }
+  80% { opacity: 1; background-position: 100% 0; }
+  100% { opacity: 0; background-position: 100% 0; }
+}
+
+@keyframes kw-request {
+  0%, 90% { opacity: 1; background-position: 0 0; }
+  45% { opacity: 1; background-position: 100% 0; }
+  100% { opacity: 0; background-position: 0 0; }
+}
+
+@keyframes kw-join {
+  0% { opacity: 0; transform: translateX(var(--kw-from)); }
+  50%, 75% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+
+@keyframes kw-break {
+  0%, 15% { opacity: 1; transform: none; }
+  35%, 50% { opacity: 1; transform: rotate(var(--kw-tilt)); }
+  70%, 85% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+
+@keyframes kw-stages {
+  0% { opacity: 1; clip-path: inset(0 100% 0 0); animation-timing-function: steps(3); }
+  70%, 85% { opacity: 1; clip-path: inset(0); }
+  100% { opacity: 0; clip-path: inset(0); }
+}
+
+@keyframes kw-loop {
+  0% { opacity: 1; --kw-angle: 0deg; }
+  75% { opacity: 1; --kw-angle: 360deg; }
+  100% { opacity: 0; --kw-angle: 360deg; }
+}
+
+@keyframes kw-resize {
+  0%, 100% { transform: none; }
+  35%, 60% { transform: scaleX(0.7); }
+}
+
+@keyframes kw-scan {
+  0% { opacity: 0.35; background-position: 0 0; }
+  45% { opacity: 0.35; background-position: 100% 0; }
+  90%, 100% { opacity: 0.35; background-position: 0 0; }
+}
+
+@keyframes kw-theme {
+  0%, 60% { color: var(--bg-main); background: var(--text-main); }
+  30%, 100% { color: inherit; background: none; }
+}
+
+@keyframes kw-focus {
+  0% { opacity: 0; transform: scale(1.15, 1.6); }
+  40%, 75% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+
+@keyframes kw-release {
+  0%, 100% { transform: none; }
+  20% { transform: translateY(2px); }
+  55% { transform: translateY(-7px); }
 }

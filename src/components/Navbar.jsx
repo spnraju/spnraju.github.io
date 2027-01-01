@@ -1,6 +1,7 @@
 // src/components/Navbar.jsx
 import { Link, useLocation } from 'react-router';
-import { FaSun, FaMoon } from 'react-icons/fa'; 
+import { FaSun, FaMoon, FaPlay, FaPause } from 'react-icons/fa';
+import { toggleMotion } from '../motion.js';
 
 // The theme lives on <html> rather than in React state, so prerendered markup hydrates the same in both themes.
 function toggleTheme() {
@@ -51,10 +52,16 @@ export default function Navbar() {
         <Link to="/projects" style={getLinkStyle('/projects')}>Projects</Link>
         <Link to="/contact" style={getLinkStyle('/contact')}>Contact</Link>
         
-        <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label="Toggle dark mode" title="Toggle dark mode">
-          <FaSun className="icon-sun" size={20} aria-hidden="true" />
-          <FaMoon className="icon-moon" size={20} aria-hidden="true" />
-        </button>
+        <div className="nav-controls">
+          <button type="button" className="icon-button" onClick={toggleMotion} aria-label="Toggle animations" title="Toggle animations">
+            <FaPause className="icon-pause" size={16} aria-hidden="true" />
+            <FaPlay className="icon-play" size={16} aria-hidden="true" />
+          </button>
+          <button type="button" className="icon-button theme-toggle" onClick={toggleTheme} aria-label="Toggle dark mode" title="Toggle dark mode">
+            <FaSun className="icon-sun" size={20} aria-hidden="true" />
+            <FaMoon className="icon-moon" size={20} aria-hidden="true" />
+          </button>
+        </div>
       </div>
     </nav>
   );

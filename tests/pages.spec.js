@@ -63,3 +63,42 @@ test('theme follows the system, then remembers the choice', async ({ page, color
   await page.reload();
   await expect(html).toHaveClass(`theme-${other}`);
 });
+
+const runningKeywords = (page) => page.evaluate(() => document.getAnimations()
+  .filter(({ animationName }) => animationName?.startsWith('kw-')).length);
+
+test('animations follow the system, then remember the choice', async ({ page }) => {
+  const html = page.locator('html');
+  const toggle = page.getByRole('button', { name: 'Toggle animations' });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('.kw-play').first()).toBeAttached();
+  await expect(html).toHaveAttribute('data-motion', 'off');
+  expect(await runningKeywords(page)).toBe(0);
+
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(html).toHaveAttribute('data-motion', 'on');
+  await expect.poll(() => runningKeywords(page)).toBeGreaterThan(0);
+
+  await toggle.click();
+  await expect(html).toHaveAttribute('data-motion', 'off');
+  expect(await runningKeywords(page)).toBe(0);
+
+  await page.reload();
+  await expect(html).toHaveAttribute('data-motion', 'off');
+
+  await toggle.click();
+  await expect(html).toHaveAttribute('data-motion', 'on');
+  await expect.poll(() => runningKeywords(page)).toBeGreaterThan(0);
+});
+
+test('keyword animations stop on their own and replay on hover', async ({ page }) => {
+  await page.goto('/projects');
+  const keyword = page.locator('.kw').first();
+  await keyword.scrollIntoViewIfNeeded();
+  await expect(keyword).toHaveClass(/kw-play/);
+  await expect.poll(() => runningKeywords(page), { timeout: 8_000 }).toBe(0);
+
+  await keyword.dispatchEvent('pointerenter');
+  await expect.poll(() => runningKeywords(page)).toBeGreaterThan(0);
+});
