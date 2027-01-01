@@ -1,6 +1,7 @@
-import React from 'react';
-import { createBrowserRouter, RouterProvider, Outlet } from 'react-router';
-import { useTheme } from './context/ThemeContext.jsx';
+import { useEffect } from 'react';
+import { Routes, Route, Outlet, useLocation } from 'react-router';
+import { FaEnvelope, FaGithub, FaLinkedin } from 'react-icons/fa';
+import { PAGES } from './pages.js';
 import Navbar from './components/Navbar.jsx';
 import ProfilePhoto from './components/ProfilePhoto.jsx';
 import Expertise from './components/Expertise.jsx';
@@ -9,10 +10,15 @@ import Projects from './components/Projects.jsx';
 import Contact from './components/Contact.jsx';
 
 function BaseLayout() {
-  const { theme } = useTheme();
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const page = PAGES.find(({ path }) => path === pathname);
+    if (page) document.title = page.title;
+  }, [pathname]);
 
   return (
-    <div className={`theme-${theme}`} style={{ background: 'var(--bg-main)', minHeight: '100vh', transition: 'background-color 0.3s' }}>
+    <div style={{ background: 'var(--bg-main)', minHeight: '100vh', transition: 'background-color 0.3s' }}>
       <div className="portfolio-container">
         <Navbar />
         
@@ -30,11 +36,16 @@ function BaseLayout() {
           <div style={{ flex: '2', minWidth: '300px' }}>
             <h1 style={{ margin: '0 0 0.5rem 0', color: 'var(--text-main)' }}>Padmanabha Raju Sagi</h1>
             <p style={{ fontSize: '1.25rem', color: 'var(--accent-blue)', fontWeight: '600', margin: '0 0 1rem 0' }}>
-              Senior Software Development Engineer in Test (SDET)
+              Software Development Engineer in Test at Superhuman
             </p>
             <p style={{ color: 'var(--text-muted)', lineHeight: '1.6', maxWidth: '650px', margin: 0 }}>
-              Specialized in designing and scaling high‑performance test automation ecosystems. I build resilient, maintainable frameworks and pipelines that safeguard product quality at scale and accelerate engineering delivery across teams and platforms.
+              I build mobile and web test suites that teams can trust. I work with the native Android and iOS teams, and previously led test automation initiatives at Miro. I also made a <a href="https://marketplace.visualstudio.com/items?itemName=Raju.vscode-webdriverio-snippets" target="_blank" rel="noreferrer" style={{ color: 'var(--accent-blue)' }}>WebdriverIO extension for VS Code</a> with 19,000+ installs.
             </p>
+            <div className="hero-actions">
+              <a className="button button-primary" href="https://github.com/spnraju" target="_blank" rel="noreferrer"><FaGithub aria-hidden="true" /> GitHub</a>
+              <a className="button" href="https://www.linkedin.com/in/spnraju/" target="_blank" rel="noreferrer"><FaLinkedin aria-hidden="true" /> LinkedIn</a>
+              <a className="button" href="mailto:contact@spnraju.dev"><FaEnvelope aria-hidden="true" /> Email</a>
+            </div>
           </div>
 
           {/* Right Block: Standalone Photo Component */}
@@ -59,18 +70,14 @@ function HomePage() {
 }
 
 export default function App() {
-  const router = createBrowserRouter([
-    {
-      path: "/",
-      element: <BaseLayout />,
-      children: [
-        { path: "/", element: <HomePage /> },
-        { path: "/timeline", element: <Timeline /> },
-        { path: "/projects", element: <Projects /> },
-        { path: "/contact", element: <Contact /> }
-      ]
-    }
-  ]);
-
-  return <RouterProvider router={router} />;
+  return (
+    <Routes>
+      <Route element={<BaseLayout />}>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/timeline" element={<Timeline />} />
+        <Route path="/projects" element={<Projects />} />
+        <Route path="/contact" element={<Contact />} />
+      </Route>
+    </Routes>
+  );
 }

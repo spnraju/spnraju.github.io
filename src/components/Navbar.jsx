@@ -1,10 +1,20 @@
 // src/components/Navbar.jsx
 import { Link, useLocation } from 'react-router';
-import { useTheme } from '../context/ThemeContext.jsx';
 import { FaSun, FaMoon } from 'react-icons/fa'; 
 
+// The theme lives on <html> rather than in React state, so prerendered markup hydrates the same in both themes.
+function toggleTheme() {
+  const root = document.documentElement;
+  const theme = root.classList.contains('theme-light') ? 'dark' : 'light';
+  root.className = `theme-${theme}`;
+  try {
+    localStorage.setItem('portfolio-theme', theme);
+  } catch (e) {
+    console.warn('Storage access restricted:', e);
+  }
+}
+
 export default function Navbar() {
-  const { theme, toggleTheme } = useTheme();
   const location = useLocation();
 
   const getLinkStyle = (path) => ({
@@ -41,42 +51,9 @@ export default function Navbar() {
         <Link to="/projects" style={getLinkStyle('/projects')}>Projects</Link>
         <Link to="/contact" style={getLinkStyle('/contact')}>Contact</Link>
         
-        {/* Sleek Minimalist Theme Switcher Button */}
-        <button 
-          onClick={toggleTheme}
-          onTouchEnd={(e) => {
-            e.preventDefault(); 
-            toggleTheme();
-          }}
-          style={{
-            background: 'none',
-            color: theme === 'dark' ? '#f59e0b' : '#475569', 
-            border: 'none',
-            padding: '0.5rem',
-            borderRadius: '50%',
-            cursor: 'pointer',
-            fontSize: '1.25rem',
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            width: '40px',
-            height: '40px',
-            transition: 'background-color 0.2s ease, transform 0.2s ease',
-            touchAction: 'manipulation',
-            webkitTapHighlightColor: 'transparent',
-            outline: 'none'
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.backgroundColor = 'var(--bg-card)';
-            e.currentTarget.style.transform = 'scale(1.05)';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.backgroundColor = 'transparent';
-            e.currentTarget.style.transform = 'scale(1)';
-          }}
-          title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-        >
-          {theme === 'dark' ? <FaSun size={20} /> : <FaMoon size={20} />}
+        <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label="Toggle dark mode" title="Toggle dark mode">
+          <FaSun className="icon-sun" size={20} aria-hidden="true" />
+          <FaMoon className="icon-moon" size={20} aria-hidden="true" />
         </button>
       </div>
     </nav>

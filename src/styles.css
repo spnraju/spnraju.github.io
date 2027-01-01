@@ -10,7 +10,7 @@
 .theme-light {
   --bg-main: #f8fafc;
   --bg-card: #ffffff;
-  --accent-blue: #0284c7;
+  --accent-blue: #0369a1;
   --text-main: #0f172a;
   --text-muted: #475569;
   --border-color: #cbd5e1;
@@ -98,5 +98,74 @@ h2 {
   .contact-grid {
     grid-template-columns: 1fr !important;
     gap: 2.5rem !important;
+  }
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 3px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  border-color: var(--accent-blue);
+}
+
+.button-primary {
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: var(--bg-main);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0.5rem;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: #f59e0b;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: var(--bg-card);
+}
+
+.theme-light .theme-toggle {
+  color: #475569;
+}
+
+.theme-light .icon-sun,
+:root:not(.theme-light) .icon-moon {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .hero-actions {
+    justify-content: center;
   }
 }
