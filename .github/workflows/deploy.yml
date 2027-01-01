@@ -26,6 +26,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Dev packages are skipped: they never reach visitors, so they should not block a deploy.
+      - name: Check shipped packages for security issues
+        run: npm audit --omit=dev --audit-level=high
+
       - name: Build site
         run: npm run build
         env:

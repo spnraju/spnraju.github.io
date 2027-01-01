@@ -2,7 +2,8 @@ const CHECKS = [
   'Every page works on desktop and mobile, in light and dark themes',
   'No detectable accessibility violations',
   'No broken links',
-  'Each page stays under 100 kB compressed, not counting the photo'
+  'Each page stays under 100 kB compressed, not counting the photo',
+  'No known high-severity security issues in the packages it ships'
 ];
 
 export default function QualityGate() {
