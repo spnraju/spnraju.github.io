@@ -6,8 +6,8 @@ export default function Expertise() {
       text: "With over 13 years of experience across enterprise products, I drive end‑to‑end quality strategy across Mobile Apps, Web, UI components, APIs, and data layers. I focus on reliability, observability, and fast feedback loops so teams can ship with confidence."
     },
     {
-      title: "AUTOMATION ARCHITECTURE",
-      text: "I design and evolve test automation platforms with a strong emphasis on scalability, code quality, and reuse. I turn fragmented test efforts into cohesive, standards‑driven frameworks that are easy to use, extend and maintain."
+      title: "AUTOMATION & DEVELOPER EXPERIENCE",
+      text: "I want testing to feel like a natural part of development, not a chore. I design and evolve test automation platforms with a strong emphasis on scalability, code quality, and reuse. I turn fragmented test efforts into cohesive, standards‑driven frameworks that are easy to use, extend and maintain."
     },
     {
       title: "RELEASES & CI/CD",
